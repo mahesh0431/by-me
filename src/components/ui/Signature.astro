@@ -1,0 +1,36 @@
+---
+interface Props {
+  name: string;
+  full?: boolean;
+}
+
+const { name, full = false } = Astro.props;
+const firstName = name.split(' ')[0];
+---
+<span class="signature">{firstName}<svg viewBox="0 0 240 18" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M2 10Q107 -5 234 5L239 10Q119 6 4 18Z" />
+</svg></span>{full && name.slice(firstName.length)}<span>.</span>
+
+<style>
+  .signature {
+    position: relative;
+    color: inherit;
+    isolation: isolate;
+  }
+  svg {
+    position: absolute;
+    left: 0;
+    bottom: .06em;
+    width: 100%;
+    height: .24em;
+    fill: var(--marker);
+    z-index: -1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    svg { animation: draw .72s cubic-bezier(.5,.04,.26,1) .14s backwards; }
+    @keyframes draw {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0); }
+    }
+  }
+</style>

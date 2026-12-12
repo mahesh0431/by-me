@@ -1,6 +1,8 @@
 ---
 import { render } from 'astro:content';
+import Signature from '../components/ui/Signature.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBasePath } from '../lib/paths';
 import { getProfile } from '../lib/profile';
 import { createPersonJsonLd, createProfilePageJsonLd } from '../lib/structured-data';
 
@@ -15,7 +17,8 @@ const { Content } = await render(profile);
 <BaseLayout title="About" description={pageDescription} structuredData={structuredData} pageClass="page-about">
   <article class="article-shell">
     <div class="intro">
-      <h1>{profile.data.name}<span>.</span></h1>
+      <h1><Signature name={profile.data.name} full /></h1>
+      <img src={withBasePath(profile.data.avatar)} alt={profile.data.name} width="156" height="156" />
       <p>{profile.data.homeIntro}</p>
     </div>
     <p id="views"><strong>The views I share here are my own.</strong> I don’t speak for my employer.</p>
@@ -35,10 +38,12 @@ const { Content } = await render(profile);
   }
   #views strong { font-weight: 600; }
   .article-shell .intro {
-    display: block;
     margin-bottom: 1rem;
   }
-  .article-shell .intro p { max-width: none; margin-top: 1rem; }
+  @media (min-width: 651px) {
+    .article-shell .intro { grid-template-columns: 1fr clamp(120px, 19vw, 156px); }
+    .article-shell .intro img { grid-row: 1 / 3; }
+  }
   .article-shell .article-content { margin-top: 2rem; }
   .article-content :global(h2) {
     margin: 0;
