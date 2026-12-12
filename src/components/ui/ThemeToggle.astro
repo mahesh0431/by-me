@@ -2,11 +2,10 @@
   class="theme-toggle"
   type="button"
   data-theme-toggle
-  aria-live="polite"
   aria-pressed="false"
   aria-label="Toggle color theme"
 >
-  <svg class="theme-toggle__icon theme-toggle__icon--sun" data-theme-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <svg aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--sun" data-theme-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="5"></circle>
     <line x1="12" y1="1" x2="12" y2="3"></line>
     <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -17,115 +16,30 @@
     <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
     <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
   </svg>
-  <svg class="theme-toggle__icon theme-toggle__icon--moon" data-theme-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+  <svg aria-hidden="true" class="theme-toggle__icon theme-toggle__icon--moon" data-theme-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
   </svg>
-  <span class="theme-toggle__label" data-theme-label>Toggle theme</span>
 </button>
-
-<script is:inline>
-  (() => {
-    const storageKey = 'theme';
-    const root = document.documentElement;
-    const controllerKey = 'themeControllerBound';
-
-    const getStoredTheme = () => {
-      try {
-        const value = localStorage.getItem(storageKey);
-        return value === 'light' || value === 'dark' ? value : null;
-      } catch {
-        return null;
-      }
-    };
-
-    const getSystemTheme = () => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-    const getActiveTheme = () => {
-      const domTheme = root.dataset.theme;
-      if (domTheme === 'light' || domTheme === 'dark') {
-        return domTheme;
-      }
-
-      const storedTheme = getStoredTheme();
-      return storedTheme ?? getSystemTheme();
-    };
-
-    const applyTheme = (theme) => {
-      root.dataset.theme = theme;
-    };
-
-    const getToggles = () => document.querySelectorAll('[data-theme-toggle]');
-
-    const updateButtonIcons = () => {
-      const currentTheme = getActiveTheme();
-      const toggles = getToggles();
-
-      toggles.forEach((toggle) => {
-        const sunIcon = toggle.querySelector('[data-theme-icon="sun"]');
-        const moonIcon = toggle.querySelector('[data-theme-icon="moon"]');
-
-        if (sunIcon && moonIcon) {
-          if (currentTheme === 'dark') {
-            sunIcon.style.display = 'none';
-            moonIcon.style.display = 'block';
-          } else {
-            sunIcon.style.display = 'block';
-            moonIcon.style.display = 'none';
-          }
-        }
-
-        toggle.setAttribute('aria-pressed', String(currentTheme === 'dark'));
-        toggle.setAttribute('aria-label', `Theme: ${currentTheme === 'dark' ? 'Dark' : 'Light'}. Toggle color theme.`);
-      });
-    };
-
-    const syncThemeUi = () => {
-      applyTheme(getActiveTheme());
-      updateButtonIcons();
-    };
-
-    const handleToggleClick = (event) => {
-      const target = event.target;
-      if (!(target instanceof Element)) {
-        return;
-      }
-
-      const toggle = target.closest('[data-theme-toggle]');
-      if (!toggle) {
-        return;
-      }
-
-      const nextTheme = getActiveTheme() === 'dark' ? 'light' : 'dark';
-      applyTheme(nextTheme);
-
-      try {
-        localStorage.setItem(storageKey, nextTheme);
-      } catch {
-        // Ignore storage failures and still honor the live in-memory theme.
-      }
-
-      updateButtonIcons();
-    };
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleSystemThemeChange = () => {
-      if (!getStoredTheme()) {
-        syncThemeUi();
-      }
-    };
-
-    if (root.dataset[controllerKey] === 'true') {
-      syncThemeUi();
-      return;
-    }
-
-    root.dataset[controllerKey] = 'true';
-    document.addEventListener('click', handleToggleClick);
-    document.addEventListener('astro:page-load', syncThemeUi);
-    document.addEventListener('astro:after-swap', syncThemeUi);
-
-    mediaQuery.addEventListener('change', handleSystemThemeChange);
-
-    syncThemeUi();
-  })();
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  function apply(dark: boolean) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    button.setAttribute('aria-pressed', String(dark));
+  }
+  apply(root.dataset.theme === 'dark');
+  button.setAttribute('aria-label', 'Dark mode');
+  button.addEventListener('click', () => {
+    apply(root.dataset.theme !== 'dark');
+    try { localStorage.setItem('theme', root.dataset.theme!); } catch {}
+  });
+  function sync() {
+    try {
+      const theme = localStorage.getItem('theme');
+      apply(theme ? theme === 'dark' : system.matches);
+    } catch {}
+  }
+  system.addEventListener('change', sync);
+  window.addEventListener('pageshow', sync);
 </script>

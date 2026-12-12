@@ -3,14 +3,13 @@ import { withBasePath } from '../../lib/paths';
 
 interface Props {
   href: string;
-  currentPath?: string;
   isActive?: boolean;
 }
 
-const { href, currentPath = Astro.url.pathname, isActive } = Astro.props;
+const { href, isActive } = Astro.props;
 const targetHref = withBasePath(href);
 const normalizePath = (value: string): string => (value !== '/' ? value.replace(/\/$/, '') : value);
-const resolvedIsActive = isActive ?? normalizePath(currentPath) === normalizePath(targetHref);
+const resolvedIsActive = isActive ?? normalizePath(Astro.url.pathname) === normalizePath(targetHref);
 ---
 
 <a class:list={['nav-link', { 'is-active': resolvedIsActive }]} href={targetHref} aria-current={resolvedIsActive ? 'page' : undefined}>

@@ -27,21 +27,3 @@ export function withBasePath(path: string): string {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   return `${BASE_URL}${normalizedPath}`;
 }
-
-export function withBase(path: string): string {
-  if (!path) {
-    return BASE_URL ? `${BASE_URL}/` : "/";
-  }
-
-  if (isExternalOrAnchor(path)) {
-    return path;
-  }
-
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-
-  if (normalizedPath === "/") {
-    return BASE_URL ? `${BASE_URL}/` : "/";
-  }
-
-  return `${BASE_URL}${normalizedPath}`;
-}

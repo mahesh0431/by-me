@@ -57,11 +57,12 @@ export function createPersonJsonLd(profile: Profile, siteOrigin = SITE_ORIGIN): 
     jobTitle: profile.data.role,
     worksFor: {
       "@type": "Organization",
-      name: "SAP",
+      name: profile.data.employer,
     },
     sameAs: [LINKEDIN_URL, X_URL],
     knowsAbout: [
-      "Enterprise AI",
+      "Applied AI",
+      "Solutions architecture",
       "Agentic systems",
       "SAP BTP",
       "SAP architecture",
@@ -69,7 +70,8 @@ export function createPersonJsonLd(profile: Profile, siteOrigin = SITE_ORIGIN): 
       "Coding",
       "ERP workflows",
       "AI adoption",
-      "Real-world enterprise systems",
+      "Enterprise data",
+      "Business process automation",
     ],
   };
 }

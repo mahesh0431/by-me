@@ -1,37 +1,33 @@
 ---
-import { ClientRouter } from "astro:transitions";
+import Footer from "../components/layout/Footer.astro";
 import Header from "../components/layout/Header.astro";
-import ScrollControls from "../components/ui/ScrollControls.astro";
-import SiteMotion from "../components/ui/SiteMotion.astro";
 import { withBasePath } from "../lib/paths";
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from "../lib/site";
 import type { JsonLdObject } from "../lib/structured-data";
 import { serializeJsonLd } from "../lib/structured-data";
+import "@fontsource-variable/geist";
 import "../styles/tokens.css";
 import "../styles/global.css";
-import "../styles/refresh.css";
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
-  ogImageAlt?: string;
   ogType?: "website" | "article";
   twitterCard?: "summary" | "summary_large_image";
   canonicalUrl?: string;
+  noindex?: boolean;
   articlePublishedTime?: string;
   articleModifiedTime?: string;
   articleTags?: string[];
   structuredData?: JsonLdObject | JsonLdObject[];
   pageClass?: string;
-  showScrollControls?: boolean;
 }
 
 const {
   title = SITE_NAME,
   description = SITE_DESCRIPTION,
   ogImage = DEFAULT_OG_IMAGE,
-  ogImageAlt,
   ogType = "website",
   twitterCard = "summary_large_image",
   canonicalUrl: canonicalUrlOverride,
@@ -40,10 +36,8 @@ const {
   articleTags = [],
   structuredData,
   pageClass = "",
-  showScrollControls = false,
 } = Astro.props;
 const pageTitle = title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
-const socialImageAlt = ogImageAlt ?? (title === SITE_NAME ? `${SITE_NAME}, architect at SAP` : title);
 const siteOrigin = Astro.site ? new URL(Astro.site.toString()) : new URL(SITE_ORIGIN);
 
 function toAbsoluteUrl(path: string): string {
@@ -58,7 +52,7 @@ const canonicalUrl = canonicalUrlOverride
   ? toAbsoluteUrl(canonicalUrlOverride)
   : new URL(Astro.url.pathname, siteOrigin).toString();
 const socialImageUrl = toAbsoluteUrl(ogImage);
-const rssFeedUrl = toAbsoluteUrl("/rss.xml");
+const socialImageAlt = ogImage === DEFAULT_OG_IMAGE ? SITE_NAME : title;
 const structuredDataItems = Array.isArray(structuredData)
   ? structuredData
   : structuredData
@@ -71,25 +65,20 @@ const structuredDataItems = Array.isArray(structuredData)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400..700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <ClientRouter />
-    <meta name="description" content={description} />
+    <meta name="robots" content={Astro.props.noindex ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1"} />
     <meta name="author" content={SITE_NAME} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="theme-color" content="#f8f9f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#131614" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fffcf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191715" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:image" content={socialImageUrl} />
-    <meta property="og:image:alt" content={socialImageAlt} />
-    <meta property="og:locale" content="en_US" />
     {
       ogType === "article" && articlePublishedTime && (
         <meta property="article:published_time" content={articlePublishedTime} />
@@ -105,16 +94,14 @@ const structuredDataItems = Array.isArray(structuredData)
         articleTags.map((tag) => <meta property="article:tag" content={tag} />)
     }
     <meta name="twitter:card" content={twitterCard} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
-    <meta name="twitter:image:alt" content={socialImageAlt} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBasePath("/apple-touch-icon.png")} />
     <link rel="icon" type="image/png" sizes="32x32" href={withBasePath("/favicon-32x32.png")} />
     <link rel="icon" type="image/png" sizes="16x16" href={withBasePath("/favicon-16x16.png")} />
-    <link rel="icon" type="image/svg+xml" href={withBasePath("/favicon.svg")} />
-    <link rel="icon" href={withBasePath("/favicon.ico")} />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} Writing`} href={rssFeedUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBasePath("/images/mahesh-avatar.svg")} />
     <title>{pageTitle}</title>
     {
       structuredDataItems.map((data) => (
@@ -139,50 +126,17 @@ const structuredDataItems = Array.isArray(structuredData)
         root.dataset.theme = storedTheme ?? (prefersDark ? "dark" : "light");
       })();
     </script>
-    <script is:inline>
-      (() => {
-        if (window.__cardLinkNavigationBound === true) {
-          return;
-        }
-
-        window.__cardLinkNavigationBound = true;
-        document.addEventListener("click", (event) => {
-          const target = event.target;
-
-          if (!(target instanceof Element)) {
-            return;
-          }
-
-          if (target.closest("a, button, input, select, textarea, [role='button']")) {
-            return;
-          }
-
-          const card = target.closest("[data-card-href]");
-
-          if (!(card instanceof HTMLElement)) {
-            return;
-          }
-
-          const href = card.dataset.cardHref;
-
-          if (href) {
-            window.location.href = href;
-          }
-        });
-      })();
-    </script>
   </head>
-  <body class:list={["site-body", pageClass]}>
+  <body class={pageClass}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-shell">
       <Header />
-      <main id="main-content" class="site-main">
+      <main id="main-content">
         <div class="container">
           <slot />
         </div>
       </main>
-      {showScrollControls && <ScrollControls />}
-      <SiteMotion />
+      <Footer />
     </div>
   </body>
 </html>

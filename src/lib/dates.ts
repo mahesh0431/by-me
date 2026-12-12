@@ -27,8 +27,6 @@ export function formatDate(value: Date | string): string {
   return dateFormatter.format(date);
 }
 
-export const formatDisplayDate = formatDate;
-
 export function getYearFromDate(value: Date | string): number {
   const date = toValidDate(value);
   return Number(yearFormatter.format(date));

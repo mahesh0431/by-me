@@ -2,34 +2,19 @@
 import { withBasePath } from '../../lib/paths';
 import ThemeToggle from '../ui/ThemeToggle.astro';
 import NavLink from './NavLink.astro';
-
-const normalizePath = (value: string): string => (value !== '/' ? value.replace(/\/$/, '') : value);
-const currentPath = normalizePath(Astro.url.pathname);
-const homePath = normalizePath(withBasePath('/'));
-const aboutPath = normalizePath(withBasePath('/about/'));
-const blogPath = normalizePath(withBasePath('/blog/'));
-const speakingPath = normalizePath(withBasePath('/speaking/'));
-const legacyArchivePath = normalizePath(withBasePath('/blog/archive/'));
-const isBlog =
-  currentPath === blogPath ||
-  currentPath === legacyArchivePath ||
-  currentPath.startsWith(`${blogPath}/`);
-const isSpeaking = currentPath === speakingPath || currentPath.startsWith(`${speakingPath}/`);
+const path = Astro.url.pathname;
 ---
-
-<header class="site-header">
-  <div class="container site-header__inner">
-    <div class="site-header__left">
-      <nav class="site-nav" aria-label="Primary">
-        <NavLink href="/" isActive={currentPath === homePath}>Home</NavLink>
-        <NavLink href="/about/" isActive={currentPath === aboutPath}>About</NavLink>
-        <NavLink href="/speaking/" isActive={isSpeaking}>Talks</NavLink>
-        <NavLink href="/blog/" isActive={isBlog}>Writing</NavLink>
-      </nav>
-    </div>
-
-    <div class="site-header__actions">
-      <ThemeToggle />
-    </div>
-  </div>
+<header class="container masthead">
+  <a class="mark" href={withBasePath('/')} aria-label="Home" title="Home">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M3 10 12 2.5 21 10v11h-6v-7H9v7H3Z" />
+    </svg>
+  </a>
+  <nav aria-label="Primary">
+    <NavLink href="/experiments/" isActive={path.startsWith(withBasePath('/experiments/'))}>Experiments</NavLink>
+    <NavLink href="/blog/" isActive={path.startsWith(withBasePath('/blog/'))}>Writing</NavLink>
+    <NavLink href="/speaking/" isActive={path.startsWith(withBasePath('/speaking/'))}>Talks</NavLink>
+    <NavLink href="/about/">About</NavLink>
+  </nav>
+  <ThemeToggle />
 </header>

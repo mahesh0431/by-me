@@ -1,7 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getYearFromDate } from "./dates";
 
-export type BlogEntry = CollectionEntry<"blog">;
+type BlogEntry = CollectionEntry<"blog">;
 
 type HasDraft = {
   data: {
@@ -24,11 +24,11 @@ type HasPostData = {
   };
 };
 
-export function isPublishedPost<T extends HasDraft>(post: T): boolean {
+function isPublishedPost<T extends HasDraft>(post: T): boolean {
   return post.data.draft !== true;
 }
 
-export function sortPostsNewestFirst<T extends HasPubDate>(posts: T[]): T[] {
+function sortPostsNewestFirst<T extends HasPubDate>(posts: T[]): T[] {
   return [...posts].sort((left, right) => {
     const dateDiff = right.data.created.getTime() - left.data.created.getTime();
     if (dateDiff !== 0) {
@@ -69,20 +69,6 @@ export async function getPublishedBlogPosts(): Promise<BlogEntry[]> {
     getPostRouteSlug(post);
   }
   return filterAndSortPublishedPosts(posts);
-}
-
-export async function getBlogPosts(): Promise<BlogEntry[]> {
-  return getPublishedBlogPosts();
-}
-
-export function getBlogArchiveGroups(
-  posts: BlogEntry[],
-): Array<{ year: number; posts: BlogEntry[] }> {
-  return groupPostsByYear(posts);
-}
-
-export async function getBlogArchiveByYear(): Promise<Array<{ year: number; posts: BlogEntry[] }>> {
-  return groupPostsByYear(await getPublishedBlogPosts());
 }
 
 function getSlugFromId(id: string): string {

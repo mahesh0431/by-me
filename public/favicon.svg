@@ -1,10 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mahesh Palavalli">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f766e" />
-      <stop offset="100%" stop-color="#14b8a6" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)" />
-  <text x="32" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="-1" fill="white" fill-opacity="0.95">MP</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="628 624 626 626" width="626" height="626" role="img" aria-labelledby="title">
+  <title id="title">Mahesh Palavalli</title>
+  <style>
+    /* Embedded SVGs inherit the page's active color scheme. */
+    @media (prefers-color-scheme: dark) {
+      #face, #ears { fill: #929391; }
+      #hair { fill: #393a3b; }
+      .detail { fill: #505152; }
+    }
+  </style>
+  <g fill="#f0f0ef">
+    <path id="face" d="M777 938Q767 760 940 739Q1100 733 1110 929L1090 1064Q1079 1113 1054 1142C1027 1171 1001 1194 954 1194C910 1194 877 1174 849 1144Q823 1121 811 1063L777 938Z"/>
+    <path id="ears" d="M799 976C777 942 728 953 729 993C729 1022 753 1041 762 1071
+      Q773 1108 805 1073ZM1092 973C1111 933 1154 947 1150 985
+      C1148 1013 1129 1037 1122 1065Q1116 1095 1088 1082Z"/>
+  </g>
+  <g id="features" fill="#191a1b">
+    <path id="hair" d="M798 1003L784 964L764 957Q761 923 759 884
+      Q757 830 778 795Q775 779 793 757Q797 737 830 725
+      Q845 703 880 705Q908 675 943 685Q968 666 998 681
+      Q1023 672 1044 694Q1039 696 1036 701Q1077 695 1086 735
+      Q1117 751 1107 790Q1125 817 1119 862L1112 952L1101 994
+      L1095 928L1085 900Q1082 883 1085 864Q1087 832 1066 810
+      Q1055 787 1026 778Q997 763 969 775Q944 787 921 781
+      Q932 784 945 773Q901 800 872 793Q856 792 838 809
+      Q840 801 846 797Q796 821 805 875L807 900L797 928Z"/>
+    <path class="detail" fill="#858585" d="M746 1007C739 977 765 962 782 990Q755 971 746 1007Z"/>
+    <path d="M1108 995C1107 966 1125 961 1126 979Q1118 970 1108 995Z"/>
+    <path id="brows" d="M829 918Q848 895 876 899L905 903Q915 904 918 915
+      C885 911 857 902 829 918ZM990 912Q992 902 1007 900L1040 894Q1061 893 1077 912
+      C1054 900 1038 904 990 912Z"/>
+    <g id="eyes">
+      <path d="M855 955C870 939 895 940 911 954M1000 951C1014 935 1039 935 1054 950"
+        fill="none" stroke="#191a1b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M873 946C871 966 896 966 894 945ZM1016 942C1015 962 1039 961 1037 941Z"/>
+    </g>
+    <g id="glasses" fill="none" stroke="#191a1b" stroke-width="3.2">
+      <path d="M818 947Q817 932 834 930Q877 925 922 930Q941 932 938 950
+        L932 983Q929 1000 911 1002Q881 1006 847 1003Q827 1002 824 984Z
+        M977 947Q975 930 991 928Q1035 922 1081 925Q1099 926 1097 943
+        L1092 976Q1089 995 1070 997Q1037 1001 1007 998Q987 997 983 980Z"/>
+      <path d="M938 953Q944 942 957 942Q971 941 978 952"/>
+      <path stroke-width="5.5" d="M790 950L806 947H818M1097 942L1110 941"/>
+    </g>
+    <path id="nose" class="detail" fill="#858585" d="M920 1036Q925 1025 946 1037Q959 1047 972 1036
+      C987 1024 1006 1030 999 1039L980 1048Q961 1062 943 1049C934 1044 916 1044 920 1036Z"/>
+    <path id="smile" fill="none" stroke="#191a1b" stroke-width="6" stroke-linecap="round"
+      d="M899 1081C909 1088 930 1083 949 1086C968 1088 980 1083 999 1083Q1018 1084 1024 1078"/>
+    <path class="detail" fill="#858585" d="M940 1113Q963 1115 987 1112C979 1129 948 1130 940 1113Z"/>
+  </g>
 </svg>

@@ -1,0 +1,65 @@
+---
+import EntryRow from './EntryRow.astro';
+import type { ComponentProps } from 'astro/types';
+interface Props {
+  title: string;
+  groups: { year: number; rows: ComponentProps<typeof EntryRow>[] }[];
+}
+const { title, groups } = Astro.props;
+---
+<div class="archive-head">
+  <h1>{title}<span>.</span></h1>
+  <div class="archive-search">
+    <input type="search" aria-label={`Search ${title}`} placeholder={`Search ${title.toLowerCase()}…`} hidden />
+    <button class="clear" type="button" hidden aria-label="Clear search">×</button>
+  </div>
+</div>
+{groups.map(({year, rows}) => (
+  <section class="year">
+    <h2>{year}</h2>
+    {rows.map(row => <EntryRow {...row} />)}
+  </section>
+))}
+<p role="status" class="results"></p>
+
+<script>
+  const field = document.querySelector<HTMLInputElement>('input[type=search]')!;
+  const status = document.querySelector<HTMLElement>('.results')!;
+  const clear = document.querySelector<HTMLButtonElement>('.clear')!;
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('.year'), section => ({
+    section,
+    entries: Array.from(section.querySelectorAll<HTMLElement>('.entry'), row => ({
+      row, text: (row.textContent + ' ' + (row.dataset.keywords ?? '')).toLowerCase()
+    }))
+  }));
+  function filter() {
+    const query = field.value.trim().toLowerCase();
+    const words = query.split(/\s+/);
+    let count = 0;
+    for (const { section, entries } of groups) {
+      let matches = 0;
+      for (const { row, text } of entries) {
+        row.hidden = !words.every(word => text.includes(word));
+        if (!row.hidden) matches++;
+      }
+      section.hidden = !matches;
+      count += matches;
+    }
+    clear.hidden = !field.value;
+    status.classList.toggle('sr-only', count > 0);
+    status.textContent = count ? `${count} results` : 'No matches. Try another topic or year.';
+    const url = new URL(location.href);
+    if (query) url.searchParams.set('q', field.value);
+    else url.searchParams.delete('q');
+    if (url.href !== location.href) history.replaceState(null, '', url);
+  }
+  field.hidden = groups.length === 1 && groups[0].entries.length === 1 && !location.search;
+  field.value = new URLSearchParams(location.search).get('q') ?? '';
+  field.addEventListener('input', filter);
+  clear.addEventListener('click', () => {
+    field.value = '';
+    filter();
+    field.focus();
+  });
+  if (field.value) filter();
+</script>

@@ -40,48 +40,48 @@ const updatedLabel =
     createPersonJsonLd(profile),
     createSpeakingJsonLd(entry, profile, { imageUrl: heroImageSrc }),
   ]}
-  pageClass="page-article page-speaking-detail"
 >
   <article class="article-shell">
-    <div class="article-frame surface">
-      <header class="article-hero">
-        <a class="back-link" href={withBasePath('/speaking/')}>All talks</a>
-        <h1 class="article-title">{entry.data.title}</h1>
-        <p class="article-lead">{entry.data.summary}</p>
-        <div class="post-meta-block">
-          <p class="post-meta">
-            <span>{entry.data.event}</span>
-            <time datetime={entry.data.created.toISOString()}>{formatDate(entry.data.created)}</time>
-            {entry.data.location && <span>{entry.data.location}</span>}
-            {updatedLabel && <span>Updated {updatedLabel}</span>}
-          </p>
-          {
-            entry.data.tags && entry.data.tags.length > 0 && (
-              <ul class="post-tags" aria-label="Tags">
-                {entry.data.tags.map((tag) => (
-                  <li>{tag}</li>
-                ))}
-              </ul>
-            )
-          }
-        </div>
-        {
-          heroImage && (
-            <Image
-              class="article-hero-media"
-              src={heroImage}
-              alt={`${entry.data.title} session image`}
-              widths={getHeroWidths(heroImage)}
-              sizes="(max-width: 1024px) calc(100vw - 2rem), 64rem"
-              loading="eager"
-              fetchpriority="high"
-            />
-          )
-        }
-      </header>
-      <section class="article-content">
-        <slot />
-      </section>
-    </div>
+    <a class="back-link" href={withBasePath("/speaking/")}>← All talks</a>
+    <header>
+      <h1>{entry.data.title}</h1>
+      <p class="article-lead">{entry.data.summary}</p>
+      <p class="post-meta">
+        <span>{entry.data.event}</span>
+        <time datetime={entry.data.created.toISOString()}>{formatDate(entry.data.created)}</time>
+        {entry.data.location && <span>{entry.data.location}</span>}
+        {updatedLabel && <span>Updated {updatedLabel}</span>}
+      </p>
+      {
+        entry.data.tags && entry.data.tags.length > 0 && (
+          <ul class="post-tags" aria-label="Tags">
+            {entry.data.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        heroImage && (
+          <Image
+            class="article-hero-media"
+            src={heroImage}
+            alt={entry.data.title}
+            widths={getHeroWidths(heroImage)}
+            sizes="(max-width: 1060px) 92vw, 976px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        )
+      }
+    </header>
+    {(entry.data.slidesUrl || entry.data.recordingUrl || entry.data.sourceUrl) && <nav class="resources" aria-label="Talk resources">
+      {entry.data.slidesUrl && <a href={entry.data.slidesUrl}>Slides ↗</a>}
+      {entry.data.recordingUrl && <a href={entry.data.recordingUrl}>Recording ↗</a>}
+      {entry.data.sourceUrl && <a href={entry.data.sourceUrl}>Event post ↗</a>}
+    </nav>}
+    <section class="article-content">
+      <slot />
+    </section>
   </article>
 </BaseLayout>

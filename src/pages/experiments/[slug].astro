@@ -1,0 +1,52 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getExperiments } from '../../lib/experiments';
+import { formatDate } from '../../lib/dates';
+import { getProfile } from '../../lib/profile';
+import { createPersonJsonLd, toSiteUrl } from '../../lib/structured-data';
+import { withBasePath } from '../../lib/paths';
+
+export async function getStaticPaths() {
+  return (await getExperiments()).map(entry => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+interface Props { entry: CollectionEntry<'experiments'> }
+const { entry } = Astro.props;
+const { title, summary, created, video, poster, post } = entry.data;
+const { Content } = await render(entry);
+const person = createPersonJsonLd(await getProfile());
+const image = entry.data.cover?.src ?? poster;
+const experiment = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: title,
+  description: summary,
+  datePublished: created.toISOString(),
+  url: toSiteUrl(Astro.url.pathname),
+  image: image && toSiteUrl(image),
+  author: { '@id': person['@id'] },
+};
+---
+<BaseLayout title={title} description={summary}
+  ogType="article" ogImage={image} articlePublishedTime={created.toISOString()}
+  structuredData={[person, experiment]}>
+  <article class="article-shell">
+    <a class="back-link" href={withBasePath('/experiments/')}>← All experiments</a>
+    <h1>{title}</h1>
+    <p class="article-lead"><time datetime={created.toISOString()}>{formatDate(created)}</time></p>
+    {video && <video controls playsinline muted preload="none" src={withBasePath(video)}
+      poster={poster && withBasePath(poster)} aria-label={title}>
+      <a href={withBasePath(video)}>Watch the demo</a>
+    </video>}
+    <section class="article-content">
+      <Content />
+      {post && <p><a href={withBasePath(post)}>Read the post →</a></p>}
+    </section>
+  </article>
+</BaseLayout>
+<style>
+  time { font-size: .925rem; color: var(--muted); }
+  video { width: 100%; aspect-ratio: auto 2664 / 1672; }
+  video + .article-content { border: 0; padding-top: 0; }
+</style>

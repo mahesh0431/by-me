@@ -1,81 +1,30 @@
 ---
-import type { BlogSceneYearGroup } from '../../components/blog/blog-scene.types';
-
-import BlogScene from '../../components/blog/BlogScene.astro';
-import PostCard from '../../components/blog/PostCard.astro';
-import SpriteRunner from '../../components/ui/SpriteRunner.astro';
-import { getBlogArchiveGroups, getBlogPosts, getPostRouteSlug } from '../../lib/blog';
-import { formatDate } from '../../lib/dates';
+import Archive from '../../components/Archive.astro';
+import { getReadingTimeLabel } from '../../lib/reading-time';
+import { groupPostsByYear, getPublishedBlogPosts, getPostRouteSlug } from '../../lib/blog';
 import { withBasePath } from '../../lib/paths';
 import { getProfile } from '../../lib/profile';
 import { createBlogJsonLd, createPersonJsonLd } from '../../lib/structured-data';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const profile = await getProfile();
-const posts = await getBlogPosts();
-const archiveGroups = getBlogArchiveGroups(posts);
+const posts = await getPublishedBlogPosts();
+const archiveGroups = groupPostsByYear(posts);
 const pageDescription =
-  'Writing from Mahesh Palavalli on enterprise architecture, coding, AI, SAP, agentic systems, and practical lessons from real enterprise systems.';
+  'Mahesh Palavalli’s writing on applied AI and enterprise software, including an archive of his SAP Community posts.';
 const structuredData = [createPersonJsonLd(profile), createBlogJsonLd('/blog/', pageDescription)];
 
-const sceneGroups = archiveGroups.map(({ year, posts }) => ({
+const groups = archiveGroups.map(({ year, posts }) => ({
   year,
-  posts: posts.map((post) => ({
-    slug: getPostRouteSlug(post),
-    url: withBasePath(`/blog/${getPostRouteSlug(post)}/`),
+  rows: posts.map(post => ({
+    href: withBasePath(`/blog/${getPostRouteSlug(post)}/`),
     title: post.data.title,
-    description: post.data.summary,
-    createdIso: post.data.created.toISOString(),
-    createdLabel: formatDate(post.data.created),
-    updatedIso: post.data.updated?.toISOString(),
-    updatedLabel: post.data.updated ? formatDate(post.data.updated) : undefined,
-    tags: post.data.tags ?? [],
-  })),
-})) satisfies BlogSceneYearGroup[];
+    date: post.data.created,
+    label: getReadingTimeLabel(post.body),
+    keywords: [post.data.summary, ...post.data.tags ?? []].join(' '),
+  }))
+}));
 ---
-
-<BaseLayout
-  title="Writing"
-  description={pageDescription}
-  structuredData={structuredData}
-  pageClass="page-archive page-writing page-collection"
->
-  <section class="page-heading">
-    <h1 class="page-heading__title">Writing</h1>
-    <p class="page-heading__copy">Practical notes on architecture, AI, SAP, and building software.</p>
-  </section>
-
-  <BlogScene groups={sceneGroups}>
-    {
-      archiveGroups.length > 0 ? (
-        <div class="archive-stack blog-year-groups">
-          {archiveGroups.map((group, groupIndex) => (
-            <section class="archive-panel surface blog-year-group">
-              <div class="archive-panel__heading">
-                <div>
-                  <h2 class="archive-panel__year blog-year-group__title">{group.year}</h2>
-                </div>
-                <p class="archive-panel__count">
-                  {group.posts.length} {group.posts.length === 1 ? 'post' : 'posts'}
-                </p>
-              </div>
-
-              <div class="archive-panel__posts">
-                {group.posts.map((post, postIndex) => (
-                  <PostCard post={post} index={groupIndex + postIndex} variant="home" />
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-      ) : (
-        <section class="content-card surface">
-          <h2 class="page-title">No posts yet</h2>
-          <p>New writing will show up here.</p>
-        </section>
-      )
-    }
-  </BlogScene>
-
-  {archiveGroups.length > 0 && <SpriteRunner />}
+<BaseLayout title="Writing" description={pageDescription} structuredData={structuredData}>
+  <Archive title="Writing" groups={groups} />
 </BaseLayout>

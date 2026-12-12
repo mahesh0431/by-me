@@ -29,7 +29,7 @@ The page started rendering in around two seconds and completed in maybe three or
 
 But still, that small wait gave me the same feeling I get when YouTube buffers.
 
-<video controls muted playsinline preload="metadata" src="/blog/generative-ui-in-erp-kind-of-fixed-not-fixed/codex-spark-browser.mp4">
+<video aria-label="Codex Spark generating a browser interface" controls muted playsinline preload="none" width="2664" height="1672" poster="/blog/generative-ui-in-erp-kind-of-fixed-not-fixed/codex-spark-browser.webp" src="/blog/generative-ui-in-erp-kind-of-fixed-not-fixed/codex-spark-browser.mp4">
   Codex Spark browser experiment video.
 </video>
 
@@ -143,7 +143,7 @@ On click or interaction, it can generate the next image or next state on the fly
 
 That is even more lively than the normal "generate a component tree" idea.
 
-<video controls muted playsinline preload="metadata" src="/blog/generative-ui-in-erp-kind-of-fixed-not-fixed/flipbook-live.mp4">
+<video aria-label="Flipbook generating an interface in real time" controls muted playsinline preload="none" width="1716" height="1080" poster="/blog/generative-ui-in-erp-kind-of-fixed-not-fixed/flipbook-live.webp" src="/blog/generative-ui-in-erp-kind-of-fixed-not-fixed/flipbook-live.mp4">
   Flipbook live demo video.
 </video>
 

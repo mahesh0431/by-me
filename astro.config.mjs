@@ -2,11 +2,13 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-import tailwindcss from "@tailwindcss/vite";
-
 export default defineConfig({
   site: "https://maheshpalavalli.com",
   trailingSlash: "always",
+  image: {
+    layout: "constrained",
+    breakpoints: [480, 800, 1080, 1440, 1920],
+  },
   prefetch: {
     prefetchAll: true,
     defaultStrategy: "hover",
@@ -29,12 +31,5 @@ export default defineConfig({
       },
       wrap: true,
     },
-  },
-
-  vite: {
-    optimizeDeps: {
-      exclude: ["@chenglou/pretext"],
-    },
-    plugins: [tailwindcss()],
   },
 });

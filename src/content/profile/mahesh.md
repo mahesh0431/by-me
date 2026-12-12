@@ -1,14 +1,19 @@
 ---
 name: "Mahesh Palavalli"
-role: "Architect, Office of the CTO at SAP"
-avatar: "/images/mahesh.png"
-aboutDescription: "About Mahesh Palavalli, an architect in SAP’s Office of the CTO working across enterprise AI, SAP BTP, agentic systems, enterprise architecture, and real-world implementation."
-homeHeading: "Hi, I'm Mahesh"
-homeIntro: "Architect in SAP’s Office of the CTO, working across enterprise AI, SAP BTP, agentic systems, and real-world implementation. I’ve worked with Fortune 50 customers on enterprise architecture and AI adoption. I write about enterprise architecture, coding, AI, and SAP, with practical notes from where software design meets real enterprise systems."
+role: "Applied AI Solutions Architect"
+employer: "Amazon Web Services"
+avatar: "/images/mahesh-avatar.svg"
+aboutDescription: "How Mahesh Palavalli went from helping enterprise customers move to the cloud at SAP to building AI agents at AWS, and what he writes and speaks about."
+homeHeading: "Hi, I’m"
+homeIntro: "As an Applied AI Solutions Architect at AWS, I help enterprise customers and partners design and build AI solutions and agents that automate business processes."
 ---
 
-Hey! I'm Mahesh, an architect in SAP’s Office of the CTO. These days a lot of my work is around enterprise AI, SAP BTP, data, and agentic systems, especially how AI-native ideas move from demos into real enterprise systems.
+For more than 13 years, I’ve worked with enterprise customers across Europe, Asia and the Middle East. Before joining AWS, I worked as a solutions architect at SAP, helping customers move their on-premises applications to the cloud.
 
-Over the last 13+ years, I've designed and delivered enterprise applications across SAP platforms, AI ecosystems, and hyperscaler environments. I’ve worked with global enterprise customers, including Fortune 50 customers, on enterprise architecture, SAP platforms, and AI adoption. My work also involves collaborating across lines of business, partners, and AI-native companies to shape scalable capabilities, reference patterns, and architecture direction.
+As more of those systems moved to the cloud, my work shifted too. I helped customers build new applications using their business data. Later, I worked with them on where and how to introduce AI.
 
-I speak at community and industry events, and I'm also an author at SAP PRESS. Over the years I've written 40+ posts on SAP Community. This site is where I collect my writing, talks, events, and notes on enterprise architecture, coding, AI, SAP, and the practical side of building software for real enterprise systems.
+Today, I help customers and partners use AWS services to build AI agents that can work with their business data and take action in their enterprise applications.
+
+Years of working with SAP taught me to look closely at why each step in a business process exists. I still do that, but now there’s another question I like to ask. If we designed this process today with AI agents, which steps would we leave out?
+
+I’m also an author and speak regularly at community and industry events. I’ve published more than 40 posts on SAP Community. This is where I share my experiments, writing and talks.

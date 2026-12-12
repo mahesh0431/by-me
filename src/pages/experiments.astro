@@ -1,0 +1,23 @@
+---
+import Archive from '../components/Archive.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { groupPostsByYear } from '../lib/blog';
+import { getExperiments } from '../lib/experiments';
+import { getProfile } from '../lib/profile';
+import { createPersonJsonLd } from '../lib/structured-data';
+import { withBasePath } from '../lib/paths';
+
+const groups = groupPostsByYear(await getExperiments()).map(({ year, posts }) => ({
+  year,
+  rows: posts.map(({ slug, data }) => ({
+    href: withBasePath(`/experiments/${slug}/`),
+    title: data.title,
+    date: data.created,
+    detail: data.summary,
+    cover: data.cover,
+  })),
+}));
+---
+<BaseLayout structuredData={createPersonJsonLd(await getProfile())} title="Experiments" description="Things I’ve built, what I was curious about and what I learned along the way.">
+  <Archive title="Experiments" groups={groups} />
+</BaseLayout>

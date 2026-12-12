@@ -30,46 +30,42 @@ const articleModifiedTime = (post.data.updated ?? post.data.created).toISOString
   title={pageTitle}
   description={pageDescription}
   ogImage={socialImage}
-  ogImageAlt={post.data.title}
   ogType="article"
   canonicalUrl={post.data.canonicalUrl}
   articlePublishedTime={post.data.created.toISOString()}
   articleModifiedTime={articleModifiedTime}
   articleTags={post.data.tags}
   structuredData={[createPersonJsonLd(profile), createBlogPostingJsonLd(post, profile, { imageUrl: socialImage })]}
-  pageClass="page-article"
-  showScrollControls
 >
   <article class="article-shell">
-    <div class="article-frame surface">
-      <header class="article-hero">
-        <a class="back-link" href={withBasePath('/blog/')}>All writing</a>
-        <h1 class="article-title">{post.data.title}</h1>
-        <p class="article-lead">{post.data.summary}</p>
-        <PostMeta
-          created={post.data.created}
-          updated={post.data.updated}
-          tags={post.data.tags}
-          readingTime={readingTime}
-        />
-        {
-          heroImage && (
-            <Image
-              class="article-hero-media"
-              src={heroImage}
-              alt={`${post.data.title} hero image`}
-              widths={getHeroWidths(heroImage)}
-              sizes="(max-width: 1024px) calc(100vw - 2rem), 64rem"
-              loading="eager"
-              fetchpriority="high"
-            />
-          )
-        }
-      </header>
-      <section class="article-content">
-        <slot />
-      </section>
-      <GiscusComments />
-    </div>
+    <a class="back-link" href={withBasePath("/blog/")}>← All writing</a>
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="article-lead">{post.data.summary}</p>
+      <PostMeta
+        created={post.data.created}
+        updated={post.data.updated}
+        tags={post.data.tags}
+        readingTime={readingTime}
+      />
+      {
+        heroImage && (
+          <Image
+            class="article-hero-media"
+            src={heroImage}
+            alt={post.data.title}
+            widths={getHeroWidths(heroImage)}
+            sizes="(max-width: 1060px) 92vw, 976px"
+            loading="eager"
+            fetchpriority="high"
+          />
+        )
+      }
+    </header>
+    <section class="article-content">
+      <slot />
+    </section>
+    <a class="back-link" href="#main-content">Back to top ↑</a>
+    <GiscusComments />
   </article>
 </BaseLayout>

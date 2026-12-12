@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { formatDate } from '../lib/dates';
+interface Props {
+  title: string;
+  href: string;
+  date: Date;
+  label?: string;
+  detail?: string;
+  keywords?: string;
+  id?: string;
+  cover?: ImageMetadata;
+}
+const { title, href, date, label, detail, keywords, id, cover } = Astro.props;
+---
+<a class="entry" href={href} id={id} data-keywords={keywords}>
+  <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  <span class="entry-title">{title}{detail && <small>{detail}</small>}</span>
+  {cover && <Image src={cover} alt="" layout="none" width={192} quality={78} />}
+  {label && <span class="kind">{label}</span>}
+  <svg aria-hidden="true" width="21" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10h19m-7-7 7 7-7 7"/></svg>
+</a>
