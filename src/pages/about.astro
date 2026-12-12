@@ -1,6 +1,6 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBasePath } from '../lib/paths';
 import { getProfile } from '../lib/profile';
 import { createPersonJsonLd, createProfilePageJsonLd } from '../lib/structured-data';
 
@@ -10,29 +10,42 @@ const structuredData = [
   createPersonJsonLd(profile),
   createProfilePageJsonLd(profile, '/about/', pageDescription),
 ];
-const paragraphs = profile.body.trim().split(/\n\s*\n/);
+const { Content } = await render(profile);
 ---
 <BaseLayout title="About" description={pageDescription} structuredData={structuredData} pageClass="page-about">
   <article class="article-shell">
     <div class="intro">
       <h1>{profile.data.name}<span>.</span></h1>
-      <img src={withBasePath(profile.data.avatar)} alt={profile.data.name} width="180" height="180" />
       <p>{profile.data.homeIntro}</p>
     </div>
     <p id="views"><strong>The views I share here are my own.</strong> I don’t speak for my employer.</p>
     <div class="article-content">
-      {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      <Content />
     </div>
   </article>
 </BaseLayout>
 
 <style>
   #views {
-    background: var(--wash);
+    color: var(--muted);
     border-inline-start: 3px solid var(--accent);
-    padding: .8rem 1rem;
+    padding: .15rem .9rem;
     font-size: .95rem;
     text-wrap: pretty;
   }
   #views strong { font-weight: 600; }
+  .article-shell .intro {
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .article-shell .intro p { max-width: none; margin-top: 1rem; }
+  .article-shell .article-content { margin-top: 2rem; }
+  .article-content :global(h2) {
+    margin: 0;
+    color: var(--writing);
+    font-size: 1.6rem;
+  }
+  .article-content :global(h2 + p) { margin-top: .65rem; }
+  .article-content :global(p + h2) { margin-top: 2rem; }
+  .article-content :global(h2:last-of-type) { color: var(--speaking); }
 </style>
